@@ -1,13 +1,46 @@
 import type { APIRoute } from 'astro';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { tooManyAttempts, verifyCaptcha } from '../../lib/captcha';
 import { sendFormEmail } from '../../lib/form-mail';
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request }) => {
+function field(data: Record<string, unknown>, key: string): string {
+  const value = data[key];
+  if (Array.isArray(value)) return String(value[0] ?? '').trim();
+  if (value === null || value === undefined) return '';
+  return String(value).trim();
+}
+
+function clientIp(readAddress: () => string): string {
   try {
-    const data = (await request.json()) as Record<string, unknown>;
+    return readAddress() || 'local';
+  } catch {
+    return 'local';
+  }
+}
+
+export const POST: APIRoute = async (context) => {
+  try {
+    const data = (await context.request.json()) as Record<string, unknown>;
+
+    if (tooManyAttempts(`form:${clientIp(() => context.clientAddress)}`)) {
+      return new Response(JSON.stringify({ success: false, message: 'Слишком много попыток. Попробуйте позже.' }), {
+        status: 429,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (!verifyCaptcha(field(data, 'captchaToken'), field(data, 'captchaAnswer'))) {
+      return new Response(JSON.stringify({ success: false, message: 'captcha' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    delete data.captchaToken;
+    delete data.captchaAnswer;
 
     if (!data.PHONE && !data.EMAIL) {
       return new Response(JSON.stringify({ success: false, message: 'Укажите телефон или email' }), {

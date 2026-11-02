@@ -40,7 +40,7 @@ function buildSubject(data: Record<string, unknown>): string {
 }
 
 function buildBody(data: Record<string, unknown>): string {
-  const skip = new Set(['AGREEMENT', 'sessid', 'SITE_ID', 'settingId']);
+  const skip = new Set(['AGREEMENT', 'sessid', 'SITE_ID', 'settingId', 'captchaToken', 'captchaAnswer']);
   const lines: string[] = [];
 
   for (const [key, value] of Object.entries(data)) {

@@ -22,6 +22,7 @@ const bodyClass = classMatch ? classMatch[1] : '';
     <link rel="stylesheet" href="/css/fonts.css" />
     <link rel="stylesheet" href="/css/template.css" />
     <link rel="stylesheet" href="/css/page.css" />
+    <link rel="stylesheet" href="/css/captcha.css" />
     <style is:global set:html={await (await import('../data/inline-styles.css?raw')).default} />
     <slot name="head" />
   </head>
@@ -31,6 +32,7 @@ const bodyClass = classMatch ? classMatch[1] : '';
     <script is:inline src="/js/inline-blocks.js"></script>
     <script is:inline src="/js/template.js"></script>
     <script is:inline src="/js/rx-override.js"></script>
+    <script is:inline src="/js/captcha.js"></script>
     <script is:inline src="/js/page.js"></script>
     <script is:inline src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
     <script is:inline src="/js/map.js"></script>

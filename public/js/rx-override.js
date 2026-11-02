@@ -3,7 +3,7 @@
  */
 (function () {
   const formCache = {};
-  const FORM_ASSET_VERSION = '20250823';
+  const FORM_ASSET_VERSION = '20261102';
   const legalDocs = {
     politics: '/upload/politics-amplipuls.png',
     agreement: '/upload/soglasie-pdn-amplipuls.png',
@@ -23,6 +23,9 @@
     if (component === 'form' && action === 'getModal') {
       return loadForm(post.formCode).then((form) => {
         let body = form.body;
+        if (!body.includes('has-captcha')) {
+          body = body.replace('class="form js-form', 'class="form js-form has-captcha');
+        }
         if (post.formCode && !body.includes('name="FORM_CODE"')) {
           body = body.replace(
             '<div class="form-block">',

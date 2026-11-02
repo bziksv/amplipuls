@@ -1,0 +1,92 @@
+.form .custom-checkbox {
+  max-height: none;
+  height: auto;
+}
+
+.rx-captcha > label {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.form-captcha {
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.rx-captcha-image,
+.rx-captcha-refresh {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.rx-captcha-image {
+  width: 168px;
+  height: 48px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 0.25rem;
+  background: #f8f8f8;
+  overflow: hidden;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.rx-captcha-image svg {
+  display: block;
+  width: 168px;
+  height: 48px;
+}
+
+.rx-captcha-refresh {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: #333;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rx-captcha-refresh:hover,
+.rx-captcha-image:hover {
+  border-color: #999;
+}
+
+.rx-captcha-refresh:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+.form-captcha .form-control {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.was-validated .rx-captcha:has(.form-control:invalid) .invalid-feedback,
+.rx-captcha.is-invalid .invalid-feedback {
+  display: block;
+}
+
+.rx-captcha.is-invalid .form-control {
+  border-color: #dc3545;
+}
+
+@media (max-width: 450px) {
+  .form-captcha {
+    flex-wrap: wrap;
+  }
+
+  .form-captcha > input.form-control {
+    width: 100%;
+    flex: 1 0 100%;
+  }
+}
